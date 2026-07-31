@@ -535,56 +535,6 @@ function SectionLabel({
   );
 }
 
-function ProjectSlotsCard({ className = "" }: { className?: string }) {
-  return (
-    <div
-      className={`${className} grid grid-cols-2 border border-neutral-200 bg-white/70 dark:border-neutral-800 dark:bg-neutral-900/50`}
-    >
-      <div className="border-r border-neutral-200 p-3 dark:border-neutral-800">
-        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400 dark:text-neutral-500">
-          Project slots
-        </p>
-        <p className="mt-1 font-mono text-lg text-neutral-950 dark:text-neutral-50">2 open</p>
-      </div>
-      <div className="p-3">
-        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400 dark:text-neutral-500">
-          Monthly capacity
-        </p>
-        <p className="mt-1 font-mono text-lg text-neutral-950 dark:text-neutral-50">4 total</p>
-      </div>
-    </div>
-  );
-}
-
-function AvailabilitySnapshot() {
-  return (
-    <div className="mt-8 max-w-xl border border-neutral-200 bg-white/72 p-4 shadow-[0_18px_60px_rgba(0,0,0,0.04)] backdrop-blur dark:border-neutral-800 dark:bg-neutral-950/72 dark:shadow-[0_18px_60px_rgba(255,255,255,0.03)]">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="flex items-center gap-2 font-mono text-xs uppercase text-neutral-500 dark:text-neutral-400">
-            <span
-              aria-hidden="true"
-              className="live-status-dot h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,0.12)]"
-            />
-            Available for 1-2 landing page builds this month
-          </p>
-          <p className="mt-2 text-sm leading-6 text-neutral-500 dark:text-neutral-400">
-            I keep monthly capacity intentionally limited so each page gets
-            strategy, design, and responsive QA attention.
-          </p>
-        </div>
-        <a
-          href="#contact"
-          className="inline-flex shrink-0 border border-neutral-950 px-4 py-3 font-mono text-xs uppercase text-neutral-950 transition hover:bg-neutral-950 hover:text-white dark:border-neutral-100 dark:text-neutral-100 dark:hover:bg-neutral-100 dark:hover:text-neutral-950"
-        >
-          Check availability
-        </a>
-      </div>
-      <ProjectSlotsCard className="mt-4 md:hidden" />
-    </div>
-  );
-}
-
 function Sidebar({
   theme,
   themeMotionKey,
@@ -625,7 +575,6 @@ function Sidebar({
         <p className="max-w-40 text-sm leading-6 text-neutral-500 dark:text-neutral-400">
           Building conversion-focused pages that turn visitors into leads, buyers, and booked calls.
         </p>
-        <ProjectSlotsCard className="mt-5" />
         <div className="mt-5">
           <ThemeToggle theme={theme} motionKey={themeMotionKey} onToggle={onThemeToggle} />
         </div>
@@ -749,7 +698,6 @@ export default function App() {
               thoughtful structure, responsive execution, and interfaces that feel
               polished without getting noisy.
             </p>
-            <AvailabilitySnapshot />
             {showStrategyNotes ? (
               <p className="mt-5 max-w-xl border-l border-neutral-300 pl-4 font-mono text-xs uppercase leading-6 text-neutral-500 dark:border-neutral-700 dark:text-neutral-400">
                 Strategy note: Hero - this section immediately states who I help,
