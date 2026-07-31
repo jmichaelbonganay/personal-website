@@ -77,40 +77,14 @@ describe("Portfolio landing page", () => {
     expect(linkedinLink).toHaveAttribute("rel", "noreferrer");
   });
 
-  it("shows an honest live availability snapshot in the hero section", () => {
+  it("omits the availability snapshot and project capacity cards", () => {
     render(<App />);
 
-    const introSection = document.querySelector("#intro");
-
-    expect(introSection).not.toBeNull();
-    expect(
-      within(introSection as HTMLElement).getByText(/available for 1-2 landing page builds this month/i)
-    ).toBeInTheDocument();
-    expect(
-      within(introSection as HTMLElement).getByRole("link", { name: /check availability/i })
-    ).toHaveAttribute("href", "#contact");
-  });
-
-  it("places project slots in the desktop sidebar with a mobile hero fallback", () => {
-    render(<App />);
-
-    const sidebar = document.querySelector("aside");
-    const introSection = document.querySelector("#intro");
-    const mobileSlotsFallback = introSection?.querySelector(".md\\:hidden");
-
-    expect(sidebar).not.toBeNull();
-    expect(introSection).not.toBeNull();
-    expect(mobileSlotsFallback).not.toBeNull();
-
-    expect(within(sidebar as HTMLElement).getByText(/^project slots$/i)).toBeInTheDocument();
-    expect(within(sidebar as HTMLElement).getByText("2 open")).toBeInTheDocument();
-    expect(within(sidebar as HTMLElement).getByText("4 total")).toBeInTheDocument();
-
-    expect(
-      within(mobileSlotsFallback as HTMLElement).getByText(/^project slots$/i)
-    ).toBeInTheDocument();
-    expect(within(mobileSlotsFallback as HTMLElement).getByText("2 open")).toBeInTheDocument();
-    expect(within(mobileSlotsFallback as HTMLElement).getByText("4 total")).toBeInTheDocument();
+    expect(screen.queryByText(/available for 1-2 landing page builds this month/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /check availability/i })).not.toBeInTheDocument();
+    expect(screen.queryByText(/^project slots$/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/^2 open$/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/^4 total$/i)).not.toBeInTheDocument();
   });
 
   it("shows John Michael Bonganay's portrait in the hero section", () => {
